@@ -33,14 +33,16 @@ public final class ReLPChatPrefixFormatter {
         return string == null || string.isEmpty();
     }
 
+    private static final String EMPTY_STRING = "";
+
     public static Map<String, String> getChatPlaceholders(
             String prefix,
             String playerName,
             String suffix
     ) {
-        if (checkString(prefix)) prefix = "N/A";
-        if (checkString(playerName)) playerName = "N/A";
-        if (checkString(suffix)) suffix = "N/A";
+        if (checkString(prefix)) prefix = EMPTY_STRING;
+        if (checkString(playerName)) playerName = EMPTY_STRING;
+        if (checkString(suffix)) suffix = EMPTY_STRING;
         return Map.of(
                 "{prefix}", prefix,
                 "{player}", playerName,
